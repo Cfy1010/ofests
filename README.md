@@ -101,13 +101,13 @@ fiches, reprise dans un dépôt neuf) sont dans le
 
 ## Stack
 
-| Brique          | Choix                                  |
-| --------------- | -------------------------------------- |
-| Front           | Astro + React + Tailwind               |
-| Données et auth | Supabase (Postgres, lien magique, RLS) |
-| Cartographie    | MapLibre + OpenStreetMap               |
-| Hébergement     | Cloudflare Workers (statique)          |
-| Domaine         | ofests.com                             |
+| Brique          | Choix                                     |
+| --------------- | ----------------------------------------- |
+| Front           | Astro + React + Tailwind                  |
+| Données et auth | Supabase (Postgres, code par e-mail, RLS) |
+| Cartographie    | MapLibre + OpenStreetMap                  |
+| Hébergement     | Cloudflare Workers (statique)             |
+| Domaine         | ofests.com                                |
 
 Pas de TypeScript. Docker sert uniquement à la base locale de développement,
 jamais au déploiement (voir [0014](docs/decisions/0014-docker-developpement-local.md)). Contraintes et conventions techniques dans
