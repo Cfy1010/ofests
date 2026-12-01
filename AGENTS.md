@@ -20,7 +20,7 @@ jamais de livrer sous la Definition of Done.
 - `typescript` et `@astrojs/check` en devDependencies pour la seule
   vérification : `npx astro check` contrôle les types des fichiers `.astro`
   (annotations JSDoc côté `.js`). Aucun code TypeScript dans le dépôt
-- Supabase : Postgres, auth par lien magique, storage images
+- Supabase : Postgres, auth par code reçu par e-mail (OTP, #39), storage images
 - MapLibre + tuiles OpenStreetMap (pas de Google Maps)
 - Déploiement Cloudflare Workers, ressources statiques seules, bâti par
   Workers Builds (ADR 0020). Configuration dans `wrangler.jsonc` : `dist/`
@@ -207,7 +207,7 @@ jamais de livrer sous la Definition of Done.
 - Compte obligatoire, demandé APRÈS remplissage du formulaire
 - Ni modification ni suppression par les utilisateurs ; une source ne
   s'ajoute qu'à ses propres fiches en attente (ADR 0015)
-- Auth par lien magique ; conserver le brouillon avant l'envoi du mail
+- Auth par code reçu par e-mail (#39) ; conserver le brouillon avant l'envoi du code
 - Formulaire en 3 étapes : essentiel / détails / confirmation
 - Les fiches en attente ne sont visibles que de leur auteur : le public ne lit que les fiches publiées (ADR 0015)
 - Sécurité par RLS Postgres, pas de contrôle applicatif
