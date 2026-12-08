@@ -24,12 +24,12 @@
 -- (newevil.music, 2026-12-03) : samedi 2 janvier 2027 à 15 h, halle02,
 -- 69115 Heidelberg, billets Reservix. Décision du PO dans #158 ; précédent :
 -- Hell over Valhalla (2026-11-19-sources-sans-annuaire.sql).
--- Genre principal (ADR 0017), à valider par le PO en relecture de la PR avant
--- exécution : « heavy-classic » pour No Sleep After X-Mas (power, symphonic
--- et folk metal), « extreme » pour Evil New Year (black et post-black metal).
--- Aucun sous-genre.
+-- Genre principal (ADR 0017) : « heavy-classic » pour No Sleep After X-Mas
+-- (power, symphonic et folk metal), validé par le PO le 2026-12-08 ;
+-- « extreme » pour Evil New Year (black et post-black metal), à valider par
+-- le PO en relecture de la PR avant exécution. Aucun sous-genre.
 -- Site du festival : la page du festival pour No Sleep After X-Mas, le site
--- de l'organisateur pour Evil New Year (à valider par le PO).
+-- de l'organisateur pour Evil New Year (validé par le PO le 2026-12-08).
 -- Lieu : nom du site et code postal repris des sources officielles. Ville
 -- géocodée une fois avec Nominatim le 2026-12-08 (ADR 0011), seuls noms,
 -- codes ISO 3166-2 et coordonnées du centre de la commune sont stockés.
@@ -39,10 +39,11 @@
 -- Infos pratiques : une seule source par édition (ADR 0033) ; ce qu'elle ne
 -- dit pas reste « non précisé ».
 -- No Sleep After X-Mas : billetterie pretix. Billet festival à 92 EUR, frais
--- de traitement de 3 EUR compris. Camping « oui » (à valider par le PO) : la
--- billetterie vend un billet pour la salle de couchage (35 EUR) et un billet
--- camping-car (10 EUR), 30 places chacun, valables avec un billet d'entrée.
--- Elle ne dit rien de l'accessibilité.
+-- de traitement de 3 EUR compris. Camping « non précisé » (décision du PO,
+-- 2026-12-08) : la billetterie vend une place en salle de couchage (35 EUR)
+-- et une place camping-car (10 EUR), 30 places chacune, mais ne parle pas de
+-- camping sous tente. L'ADR 0033 ne définit pas le sens de « oui » pour le
+-- camping. La billetterie ne dit rien de l'accessibilité.
 -- Evil New Year : la publication Instagram ne donne ni prix, ni camping, ni
 -- accessibilité. Tout reste « non précisé », avec elle pour source.
 
@@ -116,7 +117,7 @@ with ed as (
 )
 update public.editions e
 set price_kind = 'from', price_amount = 92.00, price_currency = 'EUR',
-    camping = 'yes', accessibility = 'unspecified',
+    camping = 'unspecified', accessibility = 'unspecified',
     practical_source_id = src.id, revised_at = now()
 from src
 where e.id = src.edition_id;
