@@ -14,6 +14,7 @@ import {
   serializeFilterParams,
   summarizeSelection,
   summarizePeriod,
+  toggleTrend,
 } from "./filters.js";
 
 const editions = [
@@ -522,6 +523,36 @@ describe("parseGenreParam", () => {
     assert.deepEqual(parseGenreParam("?genre=grunge,grunge", genreOpts), ["grunge"]);
     assert.deepEqual(parseGenreParam("", genreOpts), []);
     assert.deepEqual(parseGenreParam("?genre=", genreOpts), []);
+  });
+});
+
+describe("toggleTrend", () => {
+  const extreme = genreOpts.find((t) => t.slug === "extreme");
+  const grunge = genreOpts.find((t) => t.slug === "grunge");
+
+  test("cocher une tendance l'ajoute en fin de sélection", () => {
+    assert.deepEqual(toggleTrend([], extreme), ["extreme"]);
+    assert.deepEqual(toggleTrend(["grunge"], extreme), ["grunge", "extreme"]);
+  });
+
+  test("cocher une tendance retire ses genres déjà cochés", () => {
+    assert.deepEqual(toggleTrend(["black-metal", "heavy-metal", "death-metal"], extreme), ["heavy-metal", "extreme"]);
+  });
+
+  test("décocher une tendance ne retire qu'elle", () => {
+    assert.deepEqual(toggleTrend(["grunge", "extreme", "heavy-metal"], extreme), ["grunge", "heavy-metal"]);
+  });
+
+  test("tendance sans genre : simple bascule", () => {
+    assert.deepEqual(toggleTrend(["black-metal"], grunge), ["black-metal", "grunge"]);
+    assert.deepEqual(toggleTrend(["black-metal", "grunge"], grunge), ["black-metal"]);
+  });
+
+  test("ne modifie pas la sélection reçue", () => {
+    const selected = Object.freeze(["black-metal", "grunge"]);
+    toggleTrend(selected, extreme);
+    toggleTrend(selected, grunge);
+    assert.deepEqual(selected, ["black-metal", "grunge"]);
   });
 });
 
