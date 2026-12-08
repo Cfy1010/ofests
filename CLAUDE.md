@@ -8,6 +8,10 @@
 - Le PO (Cyrille) décide : proposer, ne pas trancher seul.
 - Commits : pas de ligne Co-Authored-By.
 - Avant chaque commit : lancer `npm test`.
+- Si le commit touche `supabase/migrations/` ou `supabase/tests/` : lancer
+  `npx supabase db reset` puis `npx supabase test db` (base locale démarrée
+  par `npx supabase start`). Si la base locale ne peut pas tourner, le
+  signaler au PO au lieu de commiter sans les tests.
 - Jamais de commit sur `main` : toujours une branche dédiée.
 - PR : pas de mention Generated with Claude Code.
 - Description de PR courte : pourquoi, contenu, vérifications faites et restantes. Pas de journal de travail (mesures intermédiaires, essais, détail des données de test) : il va dans la réponse au PO, pas dans la PR.
