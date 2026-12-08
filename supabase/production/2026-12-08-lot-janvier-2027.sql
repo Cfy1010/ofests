@@ -12,9 +12,9 @@
 -- submitted_by reste à sa valeur par défaut (auth.uid(), null dans l'éditeur).
 --
 -- Données relevées et sources consultées le 2026-12-08, sur le site et la
--- billetterie officiels de No Sleep After X-Mas, le site et le compte
--- Instagram de l'organisateur d'Evil New Year (New Evil Music). Aucun
--- annuaire.
+-- billetterie officiels de No Sleep After X-Mas, le site, le compte
+-- Instagram et la billetterie Reservix de l'organisateur d'Evil New Year (New
+-- Evil Music). Aucun annuaire.
 -- No Sleep After X-Mas : la page du festival donne les dates (2 et 3 janvier
 -- 2027), la salle et son adresse (Stadthalle Runkel, 65594 Runkel), et mène
 -- à la billetterie pretix.
@@ -26,8 +26,8 @@
 -- Hell over Valhalla (2026-11-19-sources-sans-annuaire.sql).
 -- Genre principal (ADR 0017) : « heavy-classic » pour No Sleep After X-Mas
 -- (power, symphonic et folk metal), validé par le PO le 2026-12-08 ;
--- « extreme » pour Evil New Year (black et post-black metal), à valider par
--- le PO en relecture de la PR avant exécution. Aucun sous-genre.
+-- « extreme » pour Evil New Year (black et post-black metal), validé par le
+-- PO le 2026-12-08. Aucun sous-genre.
 -- Site du festival : la page du festival pour No Sleep After X-Mas, le site
 -- de l'organisateur pour Evil New Year (validé par le PO le 2026-12-08).
 -- Lieu : nom du site et code postal repris des sources officielles. Ville
@@ -44,8 +44,15 @@
 -- et une place camping-car (10 EUR), 30 places chacune, mais ne parle pas de
 -- camping sous tente. L'ADR 0033 ne définit pas le sens de « oui » pour le
 -- camping. La billetterie ne dit rien de l'accessibilité.
--- Evil New Year : la publication Instagram ne donne ni prix, ni camping, ni
--- accessibilité. Tout reste « non précisé », avec elle pour source.
+-- Evil New Year : billetterie Reservix de l'organisateur, seule billetterie
+-- indiquée par l'affiche. Elle affiche 66,60 EUR (plein tarif, hors frais de
+-- service de 2 EUR par commande) ; selon l'ADR 0033, on retient le prix
+-- affiché (prix vérifié par le PO le 2026-12-08). Accessibilité « oui »
+-- (décision du PO, 2026-12-08, sens de l'ADR 0033) : les personnes en
+-- fauteuil et les personnes handicapées (mention « B ») paient le plein
+-- tarif, leur accompagnateur entre gratuitement, et les personnes en
+-- fauteuil sont invitées à s'annoncer par e-mail. Elle ne dit rien du
+-- camping.
 
 begin;
 
@@ -130,12 +137,12 @@ with ed as (
   where f.slug = 'evil-new-year' and e.year = 2027
 ), src as (
   insert into public.sources (edition_id, url, kind, consulted_on)
-  select ed.id, 'https://www.instagram.com/p/Dgfq5pDDSsF/', 'social', date '2026-12-08' from ed
+  select ed.id, 'https://newevilmusic.reservix.de/tickets-evil-new-year-festival-2027-in-heidelberg-halle02-am-2-1-2027/e2582791', 'ticketing', date '2026-12-08' from ed
   returning id, edition_id
 )
 update public.editions e
-set price_kind = 'unspecified', price_amount = null, price_currency = null,
-    camping = 'unspecified', accessibility = 'unspecified',
+set price_kind = 'from', price_amount = 66.60, price_currency = 'EUR',
+    camping = 'unspecified', accessibility = 'yes',
     practical_source_id = src.id, revised_at = now()
 from src
 where e.id = src.edition_id;
@@ -157,8 +164,8 @@ begin
     ('evil-new-year',
      'https://www.newevilmusic.de/',
      'https://www.instagram.com/p/Dgfq5pDDSsF/',
-     'https://www.instagram.com/p/Dgfq5pDDSsF/',
-     'social')
+     'https://newevilmusic.reservix.de/tickets-evil-new-year-festival-2027-in-heidelberg-halle02-am-2-1-2027/e2582791',
+     'ticketing')
   ) as v (slug, festival_url, edition_url, practical_url, practical_kind)
   join public.festivals f on f.slug = v.slug
   join public.editions e on e.festival_id = f.id and e.year = 2027
