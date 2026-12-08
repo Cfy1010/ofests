@@ -109,6 +109,16 @@ export function parseGenreParam(search, options) {
   return slugs.filter((slug) => !slugs.includes(parentOf.get(slug)));
 }
 
+// Sélection de genres après un clic sur une tendance. Décochée : on la retire.
+// Cochée : elle inclut ses genres, on retire donc ceux déjà cochés et on
+// l'ajoute en fin de liste. `trend` : une option de genreOptions().
+// Ne modifie pas `selected`.
+export function toggleTrend(selected, trend) {
+  if (selected.includes(trend.slug)) return selected.filter((slug) => slug !== trend.slug);
+  const children = new Set(trend.children.map((child) => child.slug));
+  return [...selected.filter((slug) => !children.has(slug)), trend.slug];
+}
+
 // Mois proposés par le filtre de période : tous les mois, en continu, du mois
 // de `today` (UTC, comme les dates des éditions) jusqu'au dernier mois
 // couvert par une édition à venir. Une édition sans date couvre jusqu'à

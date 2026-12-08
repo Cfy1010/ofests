@@ -14,6 +14,7 @@ import {
 	serializeFilterParams,
 	summarizeSelection,
 	summarizePeriod,
+	toggleTrend,
 } from "../lib/filters.js";
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link";
@@ -143,16 +144,6 @@ export default function UpcomingFilter({ rows, countries, genres, months, labels
 		});
 	}
 
-	// Une tendance cochée inclut ses genres : on retire alors ceux déjà cochés
-	function toggleTrend(trend) {
-		if (selectedGenres.includes(trend.slug)) {
-			apply({ genres: selectedGenres.filter((slug) => slug !== trend.slug) });
-		} else {
-			const children = trend.children.map((child) => child.slug);
-			apply({ genres: [...selectedGenres.filter((slug) => !children.includes(slug)), trend.slug] });
-		}
-	}
-
 	function toggleGenre(slug) {
 		apply({
 			genres: selectedGenres.includes(slug)
@@ -224,7 +215,7 @@ export default function UpcomingFilter({ rows, countries, genres, months, labels
 												type="checkbox"
 												className={`size-5 accent-link ${focusRing}`}
 												checked={trendChecked}
-												onChange={() => toggleTrend(trend)}
+												onChange={() => apply({ genres: toggleTrend(selectedGenres, trend) })}
 											/>
 											{trend.label}
 										</label>
