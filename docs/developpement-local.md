@@ -23,6 +23,11 @@ dates relatives au jour même. Sans Supabase démarré, la liste échoue
 volontairement : `selectAll` lève une erreur plutôt que d'afficher une
 liste vide.
 
+`npm run build` échoue en local sur `checkPosters` : les affiches de
+`src/assets/posters/` concernent des festivals réels, absents du seed.
+C'est attendu. En local, `npm test` et `npm run dev` suffisent ; le build
+complet se fait sur Cloudflare.
+
 ## Arrêter
 
 - Ctrl+C dans le terminal d'Astro

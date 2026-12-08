@@ -23,6 +23,10 @@
 
 ## Maintenant — Product Goal en cours
 
+Aucun. Prochain Product Goal à définir au refinement.
+
+## Product Goal atteint le 2026-12-08
+
 **Un festivalier metal trouve sur O-Fests des festivals européens à venir,
 quel que soit le mois.**
 
@@ -32,14 +36,24 @@ janvier à juin 2027 compte au moins 2 éditions publiées (date de début dans
 le mois). Toute édition ajoutée affiche ses infos pratiques avec source et
 date (ADR 0033).
 
-| Mois | Éditions publiées au 2026-11-26 |
+Éditions et festivals publiés, par mois de début (requête en production du
+2026-12-08) :
+
+| Élément du critère | État |
 | --- | --- |
-| Janvier 2027 | 0 |
-| Février 2027 | 0 |
-| Mars 2027 | 0 |
-| Avril 2027 | 0 |
-| Mai 2027 | 1 |
-| Juin 2027 | 4 |
+| Janvier 2027 | 2 éditions |
+| Février 2027 | 2 éditions |
+| Mars 2027 | 2 éditions |
+| Avril 2027 | 2 éditions |
+| Mai 2027 | 2 éditions |
+| Juin 2027 | 4 éditions |
+| Infos pratiques avec source et date | Livré (ADR 0033) |
+
+Preuves : lot #158, PR #159 et #160, fiches vérifiées en ligne en FR et EN
+le 2026-12-08, [relevé de clôture](mesure/2026-12-08-releve-cloture-pg2.md).
+
+Hypothèse du lot (#158) : relevé environ 4 semaines après les premières
+mises en ligne ; le résultat se lira à ce relevé.
 
 ## Product Goal atteint le 2026-11-26
 
