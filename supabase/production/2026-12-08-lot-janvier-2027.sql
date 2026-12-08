@@ -38,11 +38,12 @@
 --
 -- Infos pratiques : une seule source par édition (ADR 0033) ; ce qu'elle ne
 -- dit pas reste « non précisé ».
--- No Sleep After X-Mas : billetterie pretix. Billet festival à 92 EUR, frais
--- de traitement de 3 EUR compris. Camping « non précisé » (décision du PO,
--- 2026-12-08) : la billetterie vend une place en salle de couchage (35 EUR)
--- et une place camping-car (10 EUR), 30 places chacune, mais ne parle pas de
--- camping sous tente. L'ADR 0033 ne définit pas le sens de « oui » pour le
+-- No Sleep After X-Mas : billetterie pretix. Billet festival à 92,00 EUR,
+-- dont 3,00 EUR de frais de traitement détaillés par la billetterie ; prix
+-- retenu hors frais : 89,00 EUR (ADR 0033). Camping « non précisé »
+-- (décision du PO, 2026-12-08) : la billetterie vend une place en salle de
+-- couchage (35 EUR) et une place camping-car (10 EUR), 30 places chacune,
+-- mais ne parle pas de camping sous tente. L'ADR 0033 ne définit pas le sens de « oui » pour le
 -- camping. La billetterie ne dit rien de l'accessibilité.
 -- Evil New Year : billetterie Reservix de l'organisateur, seule billetterie
 -- indiquée par l'affiche. Elle affiche 66,60 EUR (plein tarif, hors frais de
@@ -123,7 +124,7 @@ with ed as (
   returning id, edition_id
 )
 update public.editions e
-set price_kind = 'from', price_amount = 92.00, price_currency = 'EUR',
+set price_kind = 'from', price_amount = 89.00, price_currency = 'EUR',
     camping = 'unspecified', accessibility = 'unspecified',
     practical_source_id = src.id, revised_at = now()
 from src
