@@ -168,6 +168,14 @@ export function parsePeriodParam(search, available) {
   return from && to && from > to ? { from: to, to: from } : { from, to };
 }
 
+// Période choisie dans les menus « De » et « À » (AAAA-MM ou ""). Début >
+// fin : « À » prend la valeur de « De ». Sinon, les bornes ressortent telles
+// quelles. La règle diffère de parsePeriodParam, qui inverse les bornes
+// venues de l'URL : les deux comportements sont conservés tels quels.
+export function normalizePeriod(from, to) {
+  return from && to && from > to ? { from, to: from } : { from, to };
+}
+
 // Résumé de la période pour le filtre. `months` : de availableMonths().
 // Renvoie { kind: "range" | "from" | "to", text }, ou null sans borne.
 // « juin – août 2027 », « juin 2027 – janvier 2028 », « juin 2027 ».

@@ -8,6 +8,7 @@ import {
   flattenGenreOptions,
   genreKeys,
   genreOptions,
+  normalizePeriod,
   parseCountryParam,
   parseGenreParam,
   parsePeriodParam,
@@ -254,6 +255,26 @@ describe("parsePeriodParam", () => {
 
   test("coexiste avec le paramètre pays", () => {
     assert.deepEqual(parsePeriodParam("?country=FR&from=2027-06", available), { from: "2027-06", to: "" });
+  });
+});
+
+describe("normalizePeriod", () => {
+  test("début après fin : « À » prend « De »", () => {
+    assert.deepEqual(normalizePeriod("2027-08", "2027-06"), { from: "2027-08", to: "2027-08" });
+  });
+
+  test("plage dans l'ordre : inchangée", () => {
+    assert.deepEqual(normalizePeriod("2027-06", "2027-08"), { from: "2027-06", to: "2027-08" });
+  });
+
+  test("bornes égales : inchangées", () => {
+    assert.deepEqual(normalizePeriod("2027-07", "2027-07"), { from: "2027-07", to: "2027-07" });
+  });
+
+  test("une borne vide ou les deux : inchangées", () => {
+    assert.deepEqual(normalizePeriod("2027-06", ""), { from: "2027-06", to: "" });
+    assert.deepEqual(normalizePeriod("", "2027-08"), { from: "", to: "2027-08" });
+    assert.deepEqual(normalizePeriod("", ""), { from: "", to: "" });
   });
 });
 
