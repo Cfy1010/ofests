@@ -8,6 +8,7 @@ import { interpolate } from "../i18n/interpolate.js";
 import {
 	filterEditions,
 	flattenGenreOptions,
+	normalizePeriod,
 	parseCountryParam,
 	parseGenreParam,
 	parsePeriodParam,
@@ -105,7 +106,7 @@ export default function UpcomingFilter({ rows, countries, genres, months, labels
 		from: nextFrom = from,
 		to: nextTo = to,
 	}) {
-		if (nextFrom && nextTo && nextFrom > nextTo) nextTo = nextFrom;
+		({ from: nextFrom, to: nextTo } = normalizePeriod(nextFrom, nextTo));
 		setSelected(nextCountries);
 		setSelectedGenres(nextGenres);
 		setFrom(nextFrom);
