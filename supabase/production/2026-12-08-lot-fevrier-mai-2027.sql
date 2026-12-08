@@ -29,7 +29,8 @@
 -- (Athènes), compté dans l'édition : la billetterie le vend sous le même
 -- événement. Site du festival : sa page Facebook officielle (« The ultimate
 -- underground heavy metal festival in Greece since 2006 »), trouvée par
--- recherche, la billetterie n'en donnant aucun (à valider par le PO).
+-- recherche, la billetterie n'en donnant aucun (validé par le PO le
+-- 2026-12-08).
 -- Full Metal Mayrhofen : le site officiel donne les dates (29 mars au 3 avril
 -- 2027) et deux lieux, l'Europahaus Mayrhofen (Durster Str. 225, 6290
 -- Mayrhofen ; concerts du lundi au mercredi) puis le Waldfestplatz (du jeudi
@@ -45,8 +46,8 @@
 -- 2027), la salle (EventArena Wittstock, Bauhofweg 2b, 16909
 -- Wittstock/Dosse), les prix et le camping.
 --
--- Genre principal (ADR 0017), à valider par le PO en relecture de la PR avant
--- exécution. Aucun sous-genre.
+-- Genre principal (ADR 0017), chacun validé par le PO le 2026-12-08. Aucun
+-- sous-genre.
 -- - Raptor : « metalcore ». Le site présente un seul genre (« 1 Tag, 8 Bands,
 --   und 100% Metalcore! », « Metalcore-Festival ») : règle 1.
 -- - Mead & Greed : « folk-pagan ». Le site et la billetterie le présentent
@@ -58,9 +59,10 @@
 --   Hypocrisy ; heavy et power : U.D.O., Grave Digger, Rhapsody Of Fire ;
 --   metalcore : Annisokay, Callejon ; folk : Feuerschwanz ; symphonique :
 --   Visions Of Atlantis…), sans tendance majoritaire : règle 3.
--- - Taunus Metal Festival : « all-styles ». Le site ne le classe pas ; sur
+-- - Taunus Metal Festival : « heavy-classic ». Le site ne le classe pas ; sur
 --   les 15 groupes annoncés (18 prévus), environ 8 en heavy, speed et power,
---   7 en thrash, black et death. Pas de majorité nette : règle 3.
+--   7 en thrash, black et death : plus de la moitié pour la tendance, règle 2
+--   (décision du PO, à revoir quand l'affiche sera complète).
 -- - SWR Barroselas Metalfest : « extreme ». Le site le présente comme l'un
 --   des plus anciens festivals de musique extrême d'Europe : règle 1, au
 --   niveau tendance.
@@ -129,7 +131,7 @@ insert into public.festivals (name, slug, website, main_genre, status) values
   ('Mead & Greed Festival',     'mead-and-greed',            'https://meadandgreed.de/',                          'folk-pagan',  'published'),
   ('Up The Hammers',            'up-the-hammers',            'https://www.facebook.com/upthehammersfestival',     'heavy-metal', 'published'),
   ('Full Metal Mayrhofen',      'full-metal-mayrhofen',      'https://www.full-metal-mayrhofen.com/',             'all-styles',  'published'),
-  ('Taunus Metal Festival',     'taunus-metal-festival',     'https://www.taunus-metal.de/',                      'all-styles',  'published'),
+  ('Taunus Metal Festival',     'taunus-metal-festival',     'https://www.taunus-metal.de/',                      'heavy-classic', 'published'),
   ('SWR Barroselas Metalfest',  'swr-barroselas-metalfest',  'https://swr-fest.com/',                             'extreme',     'published'),
   ('Metal Power Open Air',      'metal-power-open-air',      'https://mpoa.de/',                                  'all-styles',  'published');
 
