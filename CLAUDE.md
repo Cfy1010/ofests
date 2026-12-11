@@ -21,3 +21,6 @@
   pourquoi. Dès qu’il faut un critère d’acceptation, un arbitrage ou plus
   d’une PR, une issue d’abord. La Definition of Done s’applique dans les deux
   cas.
+- Exception : une affiche ou un visuel officiel d'édition, autorisé par écrit
+  (ADR 0030), passe par une PR seule, même s'il change la fiche. La
+  Definition of Done s'applique.
