@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCsv, toCsv, decide, markSent, fill, shiftDate } from './lib.js';
+import { parseCsv, toCsv, decide, markSent, fill, shiftDate, normalizeDate } from './lib.js';
 import { MODELES } from './modeles.js';
 
 const base = {
@@ -69,4 +69,42 @@ test('chaque modèle se remplit sans trou', () => {
       assert.doesNotMatch(fill(modele.objet, values) + fill(modele.corps, values), /\{\w+\}/);
     }
   }
+});
+
+test('normalizeDate accepte AAAA-MM-JJ et JJ/MM/AAAA', () => {
+  assert.equal(normalizeDate('2026-11-20'), '2026-11-20');
+  assert.equal(normalizeDate('20/11/2026'), '2026-11-20');
+});
+
+test('normalizeDate refuse une date impossible', () => {
+  assert.equal(normalizeDate('31/02/2026'), '31/02/2026');
+  assert.equal(normalizeDate('2026-02-31'), '2026-02-31');
+  assert.equal(decide({ ...base, envoye_le: '31/02/2026' }, ctx).action, 'ignorer');
+});
+
+test('normalizeDate laisse « à dater » et le vide tels quels', () => {
+  assert.equal(normalizeDate('à dater'), 'à dater');
+  assert.equal(normalizeDate(''), '');
+});
+
+test('relance proposée avec envoye_le en JJ/MM/AAAA', () => {
+  assert.equal(decide({ ...base, envoye_le: '20/11/2026' }, ctx).action, 'relance');
+  assert.equal(decide({ ...base, envoye_le: '21/11/2026' }, ctx).action, 'ignorer');
+});
+
+test('toCsv réécrit les dates en AAAA-MM-JJ', () => {
+  const rows = [
+    {
+      ...base,
+      envoye_le: '20/11/2026',
+      relance_le: '11/12/2026',
+      reponse_le: 'à dater',
+      a_supprimer_le: '11/12/2029',
+    },
+  ];
+  const [back] = parseCsv(toCsv(rows));
+  assert.equal(back.envoye_le, '2026-11-20');
+  assert.equal(back.relance_le, '2026-12-11');
+  assert.equal(back.reponse_le, 'à dater');
+  assert.equal(back.a_supprimer_le, '2029-12-11');
 });

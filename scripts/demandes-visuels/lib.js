@@ -89,7 +89,8 @@ export function toCsv(rows) {
   const extra = [...new Set(rows.flatMap(Object.keys))].filter((k) => !COLUMNS.includes(k));
   const names = [...COLUMNS, ...extra];
   const cell = (v = '') => (/[;"\n\r]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v);
-  return [names, ...rows.map((r) => names.map((n) => r[n] ?? ''))]
+  const value = (r, n) => (DATE_COLUMNS.includes(n) ? normalizeDate(r[n] ?? '') : (r[n] ?? ''));
+  return [names, ...rows.map((r) => names.map((n) => value(r, n)))]
     .map((line) => line.map(cell).join(';'))
     .join('\r\n')
     .concat('\r\n');
@@ -107,7 +108,34 @@ export function shiftDate(iso, { years = 0, days = 0 }) {
   return d.toISOString().slice(0, 10);
 }
 
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+/** Colonnes de dates, réécrites en AAAA-MM-JJ par toCsv. */
+const DATE_COLUMNS = ['envoye_le', 'relance_le', 'reponse_le', 'a_supprimer_le'];
+
+/**
+ * Date réelle en AAAA-MM-JJ ou JJ/MM/AAAA (format d'Excel en français),
+ * rendue en AAAA-MM-JJ ; null sinon (date impossible, texte, vide).
+ * @param {string} value
+ * @returns {string | null}
+ */
+function parseDate(value) {
+  const s = String(value ?? '').trim();
+  const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  const fr = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s);
+  if (!iso && !fr) return null;
+  const date = iso ? s : `${fr[3]}-${fr[2]}-${fr[1]}`;
+  const d = new Date(`${date}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === date ? date : null;
+}
+
+/**
+ * Date du CSV en AAAA-MM-JJ si elle est en AAAA-MM-JJ ou JJ/MM/AAAA et
+ * réelle ; sinon la valeur inchangée (« à dater », vide…).
+ * @param {string} value
+ * @returns {string}
+ */
+export function normalizeDate(value) {
+  return parseDate(value) ?? value;
+}
 
 /**
  * Ce que le script propose pour une ligne du CSV, sans lire le réseau ni le
@@ -123,6 +151,12 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
  * @returns {{ action: 'demande' | 'relance' | 'ignorer', raison?: string }}
  */
 export function decide(row, { today, isOnline, hasPoster }) {
+  row = {
+    ...row,
+    envoye_le: normalizeDate(row.envoye_le ?? ''),
+    relance_le: normalizeDate(row.relance_le ?? ''),
+    reponse_le: normalizeDate(row.reponse_le ?? ''),
+  };
   if (!row.slug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(row.slug)) {
     return { action: 'ignorer', raison: 'slug absent ou invalide' };
   }
@@ -146,8 +180,11 @@ export function decide(row, { today, isOnline, hasPoster }) {
       ? { action: 'demande' }
       : { action: 'ignorer', raison: 'fiche pas encore en ligne' };
   }
-  if (!ISO_DATE.test(row.envoye_le)) {
-    return { action: 'ignorer', raison: `date d’envoi « ${row.envoye_le} » à mettre au format AAAA-MM-JJ` };
+  if (!parseDate(row.envoye_le)) {
+    return {
+      action: 'ignorer',
+      raison: `date d’envoi « ${row.envoye_le} » à mettre au format AAAA-MM-JJ ou JJ/MM/AAAA`,
+    };
   }
   if (row.relance_le) {
     return { action: 'ignorer', raison: 'déjà relancé, en attente' };
