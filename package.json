@@ -9,8 +9,9 @@
     "dev": "astro dev",
     "build": "npm test && astro build",
     "preview": "astro preview",
-    "test": "node --test \"src/**/*.test.js\"",
-    "astro": "astro"
+    "test": "node --test \"src/**/*.test.js\" \"scripts/**/*.test.js\"",
+    "astro": "astro",
+    "demandes-visuels": "node scripts/demandes-visuels/envoyer.js"
   },
   "dependencies": {
     "@astrojs/react": "^6.0.4",
@@ -31,6 +32,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "nodemailer": "^10.6.6",
     "supabase": "^2.119.0",
     "typescript": "^6.0.3",
     "wrangler": "^4.156.0"
