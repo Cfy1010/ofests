@@ -89,7 +89,7 @@ Vielen Dank im Voraus und ein tolles Festival,
       objet: 'Nachfrage – offizielles Plakat von {festival} {annee} auf O-Fests',
       corps: `Hallo,
 
-ich möchte kurz an meine Anfrage erinnern, das offizielle Plakat von {festival} {annee} auf der O-Fests-Seite des Festivals zu zeigen:
+ich möchte kurz an meine Anfrage erinnern: Darf ich das offizielle Plakat von {festival} {annee} auf der O-Fests-Seite des Festivals zeigen?
 {url_fiche}
 
 Es würde unverändert gezeigt, mit dem Hinweis „Offizielles Motiv von {festival}“, und auf Wunsch entfernt. Eine kurze Antwort auf diese E-Mail genügt mir.
